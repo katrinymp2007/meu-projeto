@@ -1,0 +1,15 @@
+.godot/
+.nomedia
+.import/
+*.tmp
+*.exe
+export.cfg
+export_credentials.cfg
+.mono/
+data_*/
+mono_crash.*.json
+*.translation
+.DS_Store
+._*
+__MACOSX/
+/android/
