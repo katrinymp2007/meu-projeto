@@ -2,6 +2,12 @@ extends CharacterBody2D
 const SPEED = 200.0
 
 @onready var sprite = $AnimatedSprite2D
+@onready var bases_torres = [
+	$"../torre1/Base",
+	$"../torre2/Base",
+	$"../torre3/Base",
+	$"../torre4/Base"
+]
 var atacando = false
 var protegendo = false
 func _ready() -> void:
@@ -30,7 +36,18 @@ func _physics_process(_delta: float) -> void:
 	
 	velocity = direction.normalized() *SPEED
 	move_and_slide()
-	
+	var base_mais_proxima = bases_torres[0]
+	var menor_distancia = global_position.distance_to(base_mais_proxima.global_position)
+
+	for base in bases_torres:
+		var distancia = global_position.distance_to(base.global_position)
+		if distancia < menor_distancia:
+			menor_distancia = distancia
+			base_mais_proxima = base
+	if global_position.y < base_mais_proxima.global_position.y:
+		z_index = -1
+	else:
+		z_index = 0
 	if direction != Vector2.ZERO:
 		sprite.play("correndo")
 		if direction.x < 0:

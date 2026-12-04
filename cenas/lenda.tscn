@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://di2uwly2tfvlk"]
 
-[ext_resource type="Script" uid="uid://cjvmcko0waukc" path="res://lenda.gd" id="1_h2kcd"]
+[ext_resource type="Script" uid="uid://cjvmcko0waukc" path="res://scripts/lenda.gd" id="1_h2kcd"]
 [ext_resource type="Texture2D" uid="uid://brylh0hp4btd6" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Units/Blue Units/Warrior/Warrior_Attack2.png" id="2_glkif"]
 [ext_resource type="Texture2D" uid="uid://cf8pmn76eqj0q" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Units/Blue Units/Warrior/Warrior_Attack1.png" id="3_y6blk"]
 [ext_resource type="Texture2D" uid="uid://c4ac1hegfsrqm" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Units/Blue Units/Warrior/Warrior_Run.png" id="4_dl3lt"]
@@ -231,17 +231,17 @@ animations = [{
 "speed": 9.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h2kcd"]
-radius = 34.0
-height = 92.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_h2kcd"]
+radius = 29.832869
 
 [node name="lenda" type="CharacterBody2D" unique_id=681354697]
 script = ExtResource("1_h2kcd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1600899728]
+z_index = 1
 sprite_frames = SubResource("SpriteFrames_sirce")
-animation = &"proteger"
+animation = &"ataque-cima"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=883040466]
 position = Vector2(-4, -4)
-shape = SubResource("CapsuleShape2D_h2kcd")
+shape = SubResource("CircleShape2D_h2kcd")
