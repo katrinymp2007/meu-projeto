@@ -14,6 +14,10 @@ config/name="Eu sou a lenda"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[global_group]
+
+jogador=""
+
 [input]
 
 ataque-cima={

@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://beo5rqql5ii8a"]
+
+[ext_resource type="Script" uid="uid://bibx4wdpowq0d" path="res://scripts/efeito_queda.gd" id="1_lcsi2"]
+[ext_resource type="Texture2D" uid="uid://4ywdaww0rkld" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Particle FX/Water Splash.png" id="1_lp0dx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcsi2"]
+atlas = ExtResource("1_lp0dx")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61w0e"]
+atlas = ExtResource("1_lp0dx")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uknn4"]
+atlas = ExtResource("1_lp0dx")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cisc"]
+atlas = ExtResource("1_lp0dx")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45j20"]
+atlas = ExtResource("1_lp0dx")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7prum"]
+atlas = ExtResource("1_lp0dx")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kp4d1"]
+atlas = ExtResource("1_lp0dx")
+region = Rect2(1152, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvyp2"]
+atlas = ExtResource("1_lp0dx")
+region = Rect2(1344, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omcgy"]
+atlas = ExtResource("1_lp0dx")
+region = Rect2(1536, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nywy0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcsi2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61w0e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uknn4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8cisc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45j20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7prum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kp4d1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bvyp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_omcgy")
+}],
+"loop": false,
+"name": &"queda",
+"speed": 7.0
+}]
+
+[node name="efeito_queda" type="Node2D" unique_id=1320842891]
+script = ExtResource("1_lcsi2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1434726307]
+sprite_frames = SubResource("SpriteFrames_nywy0")
+animation = &"queda"
+frame = 8
+frame_progress = 1.0

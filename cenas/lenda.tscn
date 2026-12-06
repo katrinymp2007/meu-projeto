@@ -234,7 +234,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_h2kcd"]
 radius = 29.832869
 
-[node name="lenda" type="CharacterBody2D" unique_id=681354697]
+[node name="lenda" type="CharacterBody2D" unique_id=681354697 groups=["jogador"]]
 script = ExtResource("1_h2kcd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1600899728]
@@ -245,3 +245,10 @@ animation = &"ataque-cima"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=883040466]
 position = Vector2(-4, -4)
 shape = SubResource("CircleShape2D_h2kcd")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=272838129]
+limit_left = -384
+limit_top = -500
+limit_right = 2048
+limit_bottom = 1360
+position_smoothing_enabled = true
