@@ -3,6 +3,8 @@ signal ataque_iniciado
 const SPEED = 200.0
 
 @onready var sprite = $AnimatedSprite2D
+@onready var dano_cima = $Area_ataque/dano_cima
+@onready var dano_baixo = $Area_ataque/dano_baixo
 var agua = null
 var base_tor = []
 var atacando = false
@@ -71,6 +73,10 @@ func _physics_process(_delta: float) -> void:
 			sprite.flip_h = false
 	else:
 		sprite.play("parado")
+	if (sprite.flip_h):
+		$Area_ataque.scale.x = -1
+	else:
+		$Area_ataque.scale.x = 1
 		
 func inicia(nome: String) -> void:
 	atacando = nome == "ataque-cima" or nome == "ataque-baixo"
@@ -117,3 +123,17 @@ func inicia_queda_agua() -> void:
 	tween_esmaecer.tween_property(sprite, "modulate:a", 1.0, 0.8)
 	await tween_esmaecer.finished
 	caiu_agua = false
+	
+func _process(_delta: float) -> void:
+	if (atacando and sprite.frame == 2):
+		if (sprite.animation == "ataque-cima"):
+			dano_cima.set_deferred("disabled", false)
+		elif (sprite.animation == "ataque-baixo"):
+			dano_baixo.set_deferred("disabled", false)
+	else:
+		dano_cima.set_deferred("disabled", true)
+		dano_baixo.set_deferred("disabled", true)
+		
+func detecta_inimigo(body: Node2D) -> void:
+	if (body.has_method("receber_dano")):
+		body.receber_dano(1)
