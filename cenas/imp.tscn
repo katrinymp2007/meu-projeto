@@ -144,7 +144,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sn0sj")
 }],
-"loop": true,
+"loop": false,
 "name": &"atacando",
 "speed": 5.0
 }, {
@@ -173,7 +173,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wg7e1")
 }],
-"loop": true,
+"loop": false,
 "name": &"parado",
 "speed": 6.0
 }]
@@ -187,8 +187,7 @@ script = ExtResource("1_no7k0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1888766335]
 sprite_frames = SubResource("SpriteFrames_gauxt")
-animation = &"atacando"
-frame_progress = 0.17820957
+animation = &"andando"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=814720762]
 position = Vector2(-2, -3)

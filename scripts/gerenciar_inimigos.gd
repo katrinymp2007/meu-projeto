@@ -4,7 +4,7 @@ var minotaur = preload("res://cenas/minotaur.tscn")
 var imp = preload("res://cenas/imp.tscn")
 var torch = preload("res://cenas/torch.tscn")
 var troll = preload("res://cenas/troll.tscn")
-var intervalo = 3.0
+var intervalo = 1.0
 var inimg_vivo = 0
 var seq_inimg = []
 var indic_inimg = 0
@@ -22,7 +22,7 @@ func monta_fase() -> void:
 	indic_inimg = 0
 	match ContadorFase.f_atual:
 		1: 
-			for i in range(20):
+			for i in range(2):
 				seq_inimg.append(thief)
 		2: 
 			for i in range(3):
@@ -94,10 +94,15 @@ func iniciar_surgimentos() -> void:
 	surgir_inimigo()
 	
 func _on_inimigo_removido() -> void:
+	if (not is_inside_tree()):
+		return
 	inimg_vivo = inimg_vivo - 1
 	print("Inimigos que faltam ", seq_inimg.size() - indic_inimg)
 	if (indic_inimg < seq_inimg.size()):
 		await get_tree().create_timer(intervalo).timeout
+		if (not is_inside_tree()):
+			return
 		surgir_inimigo()
 	else:
-		portal_retrn.liberar_portal()
+		if (is_instance_valid(portal_retrn)):
+			portal_retrn.liberar_portal()

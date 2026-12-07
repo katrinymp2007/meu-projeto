@@ -5,30 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://e820nrjjptot" path="res://sprites/Inimigos/thief/Thief_Run.png" id="3_6dnxl"]
 [ext_resource type="Texture2D" uid="uid://bi8vtvvy78r6d" path="res://sprites/Inimigos/thief/Thief_Idle.png" id="4_1l882"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_lqqcu"]
-atlas = ExtResource("2_qrd5s")
-region = Rect2(0, 0, 192, 192)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_427qf"]
-atlas = ExtResource("2_qrd5s")
-region = Rect2(192, 0, 192, 192)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qy4di"]
-atlas = ExtResource("2_qrd5s")
-region = Rect2(384, 0, 192, 192)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_15xwy"]
-atlas = ExtResource("2_qrd5s")
-region = Rect2(576, 0, 192, 192)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_seygw"]
-atlas = ExtResource("2_qrd5s")
-region = Rect2(768, 0, 192, 192)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l30q4"]
-atlas = ExtResource("2_qrd5s")
-region = Rect2(960, 0, 192, 192)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_wrruv"]
 atlas = ExtResource("3_6dnxl")
 region = Rect2(0, 0, 192, 192)
@@ -51,6 +27,30 @@ region = Rect2(768, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ibekl"]
 atlas = ExtResource("3_6dnxl")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqqcu"]
+atlas = ExtResource("2_qrd5s")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_427qf"]
+atlas = ExtResource("2_qrd5s")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qy4di"]
+atlas = ExtResource("2_qrd5s")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15xwy"]
+atlas = ExtResource("2_qrd5s")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seygw"]
+atlas = ExtResource("2_qrd5s")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l30q4"]
+atlas = ExtResource("2_qrd5s")
 region = Rect2(960, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1gp0p"]
@@ -81,29 +81,6 @@ region = Rect2(960, 0, 192, 192)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_lqqcu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_427qf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qy4di")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_15xwy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_seygw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_l30q4")
-}],
-"loop": true,
-"name": &"atacando",
-"speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_wrruv")
 }, {
 "duration": 1.0,
@@ -121,9 +98,32 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ibekl")
 }],
-"loop": false,
-"name": &"correndo",
+"loop": true,
+"name": &"andando",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lqqcu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_427qf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qy4di")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15xwy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_seygw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l30q4")
+}],
+"loop": false,
+"name": &"atacando",
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -144,7 +144,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nulan")
 }],
-"loop": false,
+"loop": true,
 "name": &"parado",
 "speed": 8.0
 }]
@@ -158,8 +158,7 @@ script = ExtResource("1_2ikti")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=16009918]
 sprite_frames = SubResource("SpriteFrames_lqqcu")
-animation = &"atacando"
-frame_progress = 0.81726545
+animation = &"andando"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1903131265]
 position = Vector2(1, 0)

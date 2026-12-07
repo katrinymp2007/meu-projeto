@@ -5,6 +5,8 @@ const SPEED = 200.0
 @onready var sprite = $AnimatedSprite2D
 @onready var dano_cima = $Area_ataque/dano_cima
 @onready var dano_baixo = $Area_ataque/dano_baixo
+var vida_max = 0
+var vida_atual = 0
 var agua = null
 var base_tor = []
 var atacando = false
@@ -15,6 +17,8 @@ var ult_posicao = Vector2.ZERO
 var efeito_queda = preload("res://cenas/efeito_queda.tscn")
 
 func _ready() -> void:
+	vida_max = ContadorFase.vida_max()
+	vida_atual = vida_max
 	sprite.animation_finished.connect(_on_animation_finished)
 	ult_posicao = global_position
 	agua = get_node_or_null("../../agua")
@@ -135,5 +139,13 @@ func _process(_delta: float) -> void:
 		dano_baixo.set_deferred("disabled", true)
 		
 func detecta_inimigo(body: Node2D) -> void:
-	if (body.has_method("receber_dano")):
-		body.receber_dano(1)
+	var inimigo = body.get_parent()
+	if (body.has_method("recebe_dano")):
+		body.recebe_dano(2)
+func recebe_dano(quantidade: int) -> void:
+	if (protegendo):
+		return
+	vida_atual = vida_atual - quantidade
+	print("quantidade de vida: ", vida_atual)
+	if (vida_atual <= 0):
+		print("lenda morreu")

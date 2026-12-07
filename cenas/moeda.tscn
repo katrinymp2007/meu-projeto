@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bqxydhi7imrf2"]
+
+[ext_resource type="Texture2D" uid="uid://5wixd4lp5k2b" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_03.png" id="1_5k251"]
+[ext_resource type="Script" uid="uid://c5webjlsw1ji0" path="res://scripts/moeda.gd" id="1_ld1q8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ld1q8"]
+radius = 13.333333
+
+[node name="moeda" type="Area2D" unique_id=1341257152]
+script = ExtResource("1_ld1q8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=5995153]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_5k251")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=883829501]
+position = Vector2(0, -1)
+scale = Vector2(1.2, 1.2)
+shape = SubResource("CircleShape2D_ld1q8")
+
+[connection signal="body_entered" from="." to="." method="coleta_moeda"]

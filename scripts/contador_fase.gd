@@ -5,3 +5,10 @@ func avanca_fase() -> void:
 	if (f_atual < 10):
 		f_atual = f_atual + 1
 		print("fase atual", f_atual)
+func vida_max() -> int:
+	if (f_atual <= 5):
+		return 50
+	elif (f_atual <= 9):
+		return 66
+	else:
+		return 80

@@ -3,8 +3,10 @@ extends CharacterBody2D
 const VELOCIDADE = 80.0
 const ALCANCE_ATAQUE = 58.0
 const TEMPO_ATAQUE = 0.5
+const VIDA = 6
 enum Estado { PARADO, PERSEGUINDO, ATACANDO }
 var estd_atual = Estado.PERSEGUINDO
+var vida_atual = VIDA
 var pode_ataca = true
 var jogador = null
 
@@ -19,7 +21,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if (jogador == null):
 		jogador = get_tree().get_first_node_in_group("jogador")
-	if (jogador == null):
+	if (not pode_ataca):
 		return
 	var distc = global_position.distance_to(jogador.global_position)
 	if (distc <= ALCANCE_ATAQUE):
@@ -49,7 +51,7 @@ func perseguir() -> void:
 	var direcao = global_position.direction_to(jogador.global_position)
 	velocity = direcao * VELOCIDADE
 	move_and_slide()
-	sprite.play("correndo")
+	sprite.play("andando")
 	sprite.flip_h = velocity.x < 0
 	if (sprite.flip_h):
 		area_ataque.scale.x = -1
@@ -78,4 +80,13 @@ func desat_ataque() -> void:
 	print("desativado")
 func recebe_ataque(body: Node2D) -> void:
 	if body.is_in_group("jogador"):
-		print("LENDA FOI ATINGIDA!")
+		body.recebe_dano(3)
+		
+func recebe_dano(quantidade: int) -> void:
+	vida_atual = vida_atual - quantidade
+	print("Vida do torch: ", vida_atual)
+	if (vida_atual <= 0):
+		var gerenciador = get_tree().get_first_node_in_group("gerenciar_itens")
+		if (gerenciador != null):
+			gerenciador.call_deferred("gerar_colet", global_position)
+		queue_free()

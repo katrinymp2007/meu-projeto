@@ -143,9 +143,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qqg58")
 }],
-"loop": true,
+"loop": false,
 "name": &"atacando",
-"speed": 6.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -187,7 +187,8 @@ script = ExtResource("1_u62dj")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1551705451]
 sprite_frames = SubResource("SpriteFrames_jwige")
 animation = &"atacando"
-frame_progress = 0.47611472
+frame = 7
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589710635]
 position = Vector2(-2, 3)

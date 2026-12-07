@@ -21,6 +21,7 @@ ContadorFase="*uid://0aq3mhfa0aht"
 [global_group]
 
 jogador=""
+gerenciar_itens=""
 
 [input]
 
