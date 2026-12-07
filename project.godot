@@ -14,6 +14,10 @@ config/name="Eu sou a lenda"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+ContadorFase="*uid://0aq3mhfa0aht"
+
 [global_group]
 
 jogador=""

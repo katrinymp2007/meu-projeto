@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fxpn3jqn12v3"
-path="res://.godot/imported/Pirate Tower_Water.png-1af77cbc93a1c5fa798298066e4c672e.ctex"
+uid="uid://cquuy0bffupto"
+path="res://.godot/imported/Troll_Idle.png-7b46d3f7c534ff62b5e40ee698e81518.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Inimigo_1/Pirate Tower_Water.png"
-dest_files=["res://.godot/imported/Pirate Tower_Water.png-1af77cbc93a1c5fa798298066e4c672e.ctex"]
+source_file="res://sprites/Inimigos/troll/Troll_Idle.png"
+dest_files=["res://.godot/imported/Troll_Idle.png-7b46d3f7c534ff62b5e40ee698e81518.ctex"]
 
 [params]
 

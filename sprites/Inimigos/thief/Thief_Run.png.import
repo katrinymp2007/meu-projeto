@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hhfwee7m4vd7"
-path="res://.godot/imported/Cave_Idle.png-e78e71d52201def605268d09aa64c794.ctex"
+uid="uid://e820nrjjptot"
+path="res://.godot/imported/Thief_Run.png-f92cf7ecfba8c6aa8f0393e32021f151.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Inimigo_1/Cave_Idle.png"
-dest_files=["res://.godot/imported/Cave_Idle.png-e78e71d52201def605268d09aa64c794.ctex"]
+source_file="res://sprites/Inimigos/thief/Thief_Run.png"
+dest_files=["res://.godot/imported/Thief_Run.png-f92cf7ecfba8c6aa8f0393e32021f151.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://e820nrjjptot"
-path="res://.godot/imported/Thief_Run.png-9295a5b225dc5c7a24796c5c192760af.ctex"
+uid="uid://bj1njkhi3x452"
+path="res://.godot/imported/Troll_ClubPart2.png-1f881ffa4223356bf23c7074972afc86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Inimigo_1/Thief_Run.png"
-dest_files=["res://.godot/imported/Thief_Run.png-9295a5b225dc5c7a24796c5c192760af.ctex"]
+source_file="res://sprites/Inimigos/troll/Troll_ClubPart2.png"
+dest_files=["res://.godot/imported/Troll_ClubPart2.png-1f881ffa4223356bf23c7074972afc86.ctex"]
 
 [params]
 

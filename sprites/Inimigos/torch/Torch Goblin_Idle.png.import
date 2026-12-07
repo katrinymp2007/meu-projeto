@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g1jbbsk01kks"
-path="res://.godot/imported/Goblin Hut.png-852ecf69b49e6cd69013d9019b3cc01e.ctex"
+uid="uid://7wvnr63otg7x"
+path="res://.godot/imported/Torch Goblin_Idle.png-ee62bab9d61a033acf3df73a2c4cef67.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Inimigo_1/Goblin Hut.png"
-dest_files=["res://.godot/imported/Goblin Hut.png-852ecf69b49e6cd69013d9019b3cc01e.ctex"]
+source_file="res://sprites/Inimigos/torch/Torch Goblin_Idle.png"
+dest_files=["res://.godot/imported/Torch Goblin_Idle.png-ee62bab9d61a033acf3df73a2c4cef67.ctex"]
 
 [params]
 

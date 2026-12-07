@@ -9,10 +9,12 @@ var pode_ataca = true
 var jogador = null
 
 @onready var sprite = $AnimatedSprite2D
+@onready var area_ataque = $Area_ataque/CollisionPolygon2D
 
 func _ready() -> void:
 	jogador = get_tree().get_first_node_in_group("jogador")
 	sprite.play("parado")
+	area_ataque.disabled = true
 
 func _physics_process(_delta: float) -> void:
 	if (jogador == null):
@@ -49,12 +51,31 @@ func perseguir() -> void:
 	move_and_slide()
 	sprite.play("correndo")
 	sprite.flip_h = velocity.x < 0
-
+	if (sprite.flip_h):
+		area_ataque.scale.x = -1
+	else:
+		area_ataque.scale.x = 1
+	#parte de ativ/desat o ataque inimigo
 func atacar() -> void:
 	pode_ataca = false
 	velocity = Vector2.ZERO
 	move_and_slide()
+	desat_ataque()
 	sprite.play("atacando")
+	while(sprite.frame !=2):
+		await sprite.frame_changed
+	ativ_ataque()
 	await sprite.animation_finished
+	desat_ataque()
 	await get_tree().create_timer(TEMPO_ATAQUE).timeout
 	pode_ataca = true
+	
+func ativ_ataque() -> void:
+	area_ataque.disabled = false
+	print("ATIVADO")
+func desat_ataque() -> void:
+	area_ataque.disabled = true
+	print("desativado")
+func recebe_ataque(body: Node2D) -> void:
+	if body.is_in_group("jogador"):
+		print("LENDA FOI ATINGIDA!")

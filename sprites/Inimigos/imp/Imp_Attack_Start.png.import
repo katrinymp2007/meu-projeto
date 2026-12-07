@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsnwetp4nxhpc"
-path="res://.godot/imported/Thief_Avatar.png-0330a63e82e9c0783e138b2ec1813caf.ctex"
+uid="uid://rsg06d5ds83n"
+path="res://.godot/imported/Imp_Attack_Start.png-2353d444ff3638a9962919598918ddb6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Inimigo_1/Thief_Avatar.png"
-dest_files=["res://.godot/imported/Thief_Avatar.png-0330a63e82e9c0783e138b2ec1813caf.ctex"]
+source_file="res://sprites/Inimigos/imp/Imp_Attack_Start.png"
+dest_files=["res://.godot/imported/Imp_Attack_Start.png-2353d444ff3638a9962919598918ddb6.ctex"]
 
 [params]
 

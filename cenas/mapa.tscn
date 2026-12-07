@@ -5635,7 +5635,6 @@ shape = SubResource("SegmentShape2D_7si3j")
 shape = SubResource("SegmentShape2D_l7lki")
 
 [node name="lenda" parent="elemenos_y" unique_id=681354697 instance=ExtResource("25_5qxgy")]
-position = Vector2(243, 200)
 
 [node name="sprite_portal" type="Sprite2D" parent="." unique_id=1953056409]
 position = Vector2(757, 763.99994)

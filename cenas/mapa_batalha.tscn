@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://be35lym55mnu3"]
 
 [ext_resource type="Texture2D" uid="uid://xn6wxjtgkj06" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Terrain/Tileset/Tilemap_color4.png" id="2_jqruh"]
-[ext_resource type="Texture2D" uid="uid://hhfwee7m4vd7" path="res://sprites/Inimigo_1/Cave_Idle.png" id="2_mabu0"]
-[ext_resource type="Texture2D" uid="uid://dp7gpwx8fr6j1" path="res://sprites/Inimigo_1/Pirate Tower_Ground.png" id="3_5bqop"]
+[ext_resource type="Texture2D" uid="uid://hhfwee7m4vd7" path="res://sprites/Inimigos/Cave_Idle.png" id="2_mabu0"]
+[ext_resource type="Texture2D" uid="uid://dp7gpwx8fr6j1" path="res://sprites/Inimigos/Pirate Tower_Ground.png" id="3_5bqop"]
 [ext_resource type="Texture2D" uid="uid://b704mkhuhggmj" path="res://sprites/Tiny Swords/Tiny Swords (Update 010)/Deco/16.png" id="4_8yaj2"]
 [ext_resource type="Texture2D" uid="uid://bxjpspguhfkdb" path="res://sprites/Tiny Swords/Tiny Swords (Update 010)/Deco/07.png" id="5_uxtpi"]
-[ext_resource type="Texture2D" uid="uid://g1jbbsk01kks" path="res://sprites/Inimigo_1/Goblin Hut.png" id="6_tkjfq"]
+[ext_resource type="Texture2D" uid="uid://g1jbbsk01kks" path="res://sprites/Inimigos/Goblin Hut.png" id="6_tkjfq"]
 [ext_resource type="Texture2D" uid="uid://cfxdnryegbp6n" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Terrain/Resources/Wood/Trees/Tree4.png" id="7_c1sxj"]
 [ext_resource type="Texture2D" uid="uid://c3co33es0uyj0" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Terrain/Resources/Wood/Trees/Stump 2.png" id="8_l4yrx"]
 [ext_resource type="Texture2D" uid="uid://cdcjlk67jyf2g" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Terrain/Resources/Wood/Trees/Stump 1.png" id="9_yjih2"]
@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://di2uwly2tfvlk" path="res://cenas/lenda.tscn" id="14_5bqop"]
 [ext_resource type="Script" uid="uid://bfq4grfx8xxjv" path="res://scripts/Portal_retrn.gd" id="14_8yaj2"]
 [ext_resource type="Texture2D" uid="uid://dbwfrkkk6m6ye" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/UI Elements/UI Elements/Buttons/SmallBlueRoundButton_Regular.png" id="15_uxtpi"]
-[ext_resource type="PackedScene" uid="uid://g6r7sggv0f1v" path="res://cenas/inimigo_1.tscn" id="17_tkjfq"]
 [ext_resource type="Script" uid="uid://f71f5behx8bt" path="res://scripts/gerenciar_inimigos.gd" id="18_c1sxj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uxtpi"]
@@ -3619,11 +3618,12 @@ tile_set = SubResource("TileSet_lqnha")
 position = Vector2(68, 59)
 scale = Vector2(0.9, 0.9)
 sprite_frames = SubResource("SpriteFrames_23xk3")
-frame_progress = 0.10128953
+frame_progress = 0.93381524
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=796959009]
 position = Vector2(84, 531)
 sprite_frames = SubResource("SpriteFrames_wmjae")
+frame_progress = 0.44219142
 flip_h = true
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=49500643]
@@ -3648,10 +3648,6 @@ texture = ExtResource("15_uxtpi")
 position = Vector2(578, 338)
 scale = Vector2(0.9, 0.9)
 
-[node name="inimigo_1" parent="." unique_id=537669139 instance=ExtResource("17_tkjfq")]
-position = Vector2(272, 292)
-scale = Vector2(0.8, 0.8)
-
 [node name="Gerenciar_inimigos" type="Node" parent="." unique_id=2039061722]
 script = ExtResource("18_c1sxj")
 
@@ -3668,5 +3664,7 @@ position = Vector2(1048, 351)
 
 [node name="esquerda" type="Marker2D" parent="Ponto_surg" unique_id=1247834812]
 position = Vector2(104, 335)
+
+[node name="Inimigos" type="Node2D" parent="." unique_id=718089942]
 
 [connection signal="body_entered" from="Portal_retrn" to="Portal_retrn" method="_on_body_entered"]

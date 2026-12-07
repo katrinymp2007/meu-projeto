@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi8vtvvy78r6d"
-path="res://.godot/imported/Thief_Idle.png-5d640724c7010cdc43978af870a11f23.ctex"
+uid="uid://b48q1xw82ab7y"
+path="res://.godot/imported/Torch Goblin_Run.png-3c8ad06e904664dbaebe4c8b14de82b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Inimigo_1/Thief_Idle.png"
-dest_files=["res://.godot/imported/Thief_Idle.png-5d640724c7010cdc43978af870a11f23.ctex"]
+source_file="res://sprites/Inimigos/torch/Torch Goblin_Run.png"
+dest_files=["res://.godot/imported/Torch Goblin_Run.png-3c8ad06e904664dbaebe4c8b14de82b3.ctex"]
 
 [params]
 

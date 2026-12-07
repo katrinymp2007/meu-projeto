@@ -1,80 +1,80 @@
-[gd_scene format=3 uid="uid://g6r7sggv0f1v"]
+[gd_scene format=3 uid="uid://byuvtucy8h1he"]
 
-[ext_resource type="Script" uid="uid://df0hvbkg67w1q" path="res://scripts/thief.gd" id="1_1gp0p"]
-[ext_resource type="Texture2D" uid="uid://bi8vtvvy78r6d" path="res://sprites/Inimigo_1/Thief_Idle.png" id="1_e3n3u"]
-[ext_resource type="Texture2D" uid="uid://dryfm3bj0yaku" path="res://sprites/Inimigo_1/Thief_Attack.png" id="2_i5757"]
-[ext_resource type="Texture2D" uid="uid://e820nrjjptot" path="res://sprites/Inimigo_1/Thief_Run.png" id="3_bggya"]
+[ext_resource type="Script" uid="uid://df0hvbkg67w1q" path="res://scripts/thief.gd" id="1_2ikti"]
+[ext_resource type="Texture2D" uid="uid://dryfm3bj0yaku" path="res://sprites/Inimigos/thief/Thief_Attack.png" id="2_qrd5s"]
+[ext_resource type="Texture2D" uid="uid://e820nrjjptot" path="res://sprites/Inimigos/thief/Thief_Run.png" id="3_6dnxl"]
+[ext_resource type="Texture2D" uid="uid://bi8vtvvy78r6d" path="res://sprites/Inimigos/thief/Thief_Idle.png" id="4_1l882"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lqqcu"]
-atlas = ExtResource("2_i5757")
+atlas = ExtResource("2_qrd5s")
 region = Rect2(0, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_427qf"]
-atlas = ExtResource("2_i5757")
+atlas = ExtResource("2_qrd5s")
 region = Rect2(192, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qy4di"]
-atlas = ExtResource("2_i5757")
+atlas = ExtResource("2_qrd5s")
 region = Rect2(384, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_15xwy"]
-atlas = ExtResource("2_i5757")
+atlas = ExtResource("2_qrd5s")
 region = Rect2(576, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_seygw"]
-atlas = ExtResource("2_i5757")
+atlas = ExtResource("2_qrd5s")
 region = Rect2(768, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l30q4"]
-atlas = ExtResource("2_i5757")
+atlas = ExtResource("2_qrd5s")
 region = Rect2(960, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wrruv"]
-atlas = ExtResource("3_bggya")
+atlas = ExtResource("3_6dnxl")
 region = Rect2(0, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b337d"]
-atlas = ExtResource("3_bggya")
+atlas = ExtResource("3_6dnxl")
 region = Rect2(192, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vpofc"]
-atlas = ExtResource("3_bggya")
+atlas = ExtResource("3_6dnxl")
 region = Rect2(384, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4scmv"]
-atlas = ExtResource("3_bggya")
+atlas = ExtResource("3_6dnxl")
 region = Rect2(576, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a7fir"]
-atlas = ExtResource("3_bggya")
+atlas = ExtResource("3_6dnxl")
 region = Rect2(768, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ibekl"]
-atlas = ExtResource("3_bggya")
+atlas = ExtResource("3_6dnxl")
 region = Rect2(960, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1gp0p"]
-atlas = ExtResource("1_e3n3u")
+atlas = ExtResource("4_1l882")
 region = Rect2(0, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aw4s3"]
-atlas = ExtResource("1_e3n3u")
+atlas = ExtResource("4_1l882")
 region = Rect2(192, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i5757"]
-atlas = ExtResource("1_e3n3u")
+atlas = ExtResource("4_1l882")
 region = Rect2(384, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bggya"]
-atlas = ExtResource("1_e3n3u")
+atlas = ExtResource("4_1l882")
 region = Rect2(576, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bsb8x"]
-atlas = ExtResource("1_e3n3u")
+atlas = ExtResource("4_1l882")
 region = Rect2(768, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nulan"]
-atlas = ExtResource("1_e3n3u")
+atlas = ExtResource("4_1l882")
 region = Rect2(960, 0, 192, 192)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lqqcu"]
@@ -98,9 +98,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l30q4")
 }],
-"loop": false,
+"loop": true,
 "name": &"atacando",
-"speed": 8.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -153,19 +153,22 @@ animations = [{
 radius = 19.0
 height = 60.0
 
-[node name="inimigo_1" type="Node2D" unique_id=537669139]
+[node name="thief" type="CharacterBody2D" unique_id=1444829439]
+script = ExtResource("1_2ikti")
 
-[node name="thief" type="CharacterBody2D" parent="." unique_id=347930832]
-script = ExtResource("1_1gp0p")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="thief" unique_id=40800197]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=16009918]
 sprite_frames = SubResource("SpriteFrames_lqqcu")
-animation = &"parado"
+animation = &"atacando"
+frame_progress = 0.81726545
 
-[node name="Area_ataque" type="Area2D" parent="thief" unique_id=78889347]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="thief/Area_ataque" unique_id=1750382479]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="thief" unique_id=1640959509]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1903131265]
 position = Vector2(1, 0)
 shape = SubResource("CapsuleShape2D_i5757")
+
+[node name="Area_ataque" type="Area2D" parent="." unique_id=560867055]
+collision_layer = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area_ataque" unique_id=1613194053]
+polygon = PackedVector2Array(64, -18, 70, -29, 76, -27, 82, -17, 85, -2, 81, 12, 74, 21, 56, 32, 39, 36, 19, 33, 43, 24, 59, 11, 67, -1)
+
+[connection signal="body_entered" from="Area_ataque" to="." method="recebe_ataque"]
