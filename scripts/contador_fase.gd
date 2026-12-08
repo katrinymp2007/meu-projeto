@@ -7,8 +7,8 @@ func avanca_fase() -> void:
 		print("fase atual", f_atual)
 func vida_max() -> int:
 	if (f_atual <= 5):
-		return 50
+		return 40
 	elif (f_atual <= 9):
-		return 66
+		return 65
 	else:
-		return 80
+		return 140

@@ -6,11 +6,11 @@ extends Node2D
 @onready var fim = $fim
 
 func gerar_colet(posicao: Vector2) -> void:
-	if (randf() <= 0.70):
+	if (randf() <= 0.68):
 		var nova_moeda = moeda.instantiate()
 		add_child(nova_moeda)
 		nova_moeda.global_position = posicao
-	if (randf() <= 0.55):
+	if (randf() <= 0.40):
 		var nova_carne = carne.instantiate()
 		add_child(nova_carne)
 		var posicao_carne = Vector2(

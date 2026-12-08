@@ -6,6 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://c4ac1hegfsrqm" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Units/Blue Units/Warrior/Warrior_Run.png" id="4_dl3lt"]
 [ext_resource type="Texture2D" uid="uid://cbwnjnknxcfhe" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Units/Blue Units/Warrior/Warrior_Idle.png" id="5_sirce"]
 [ext_resource type="Texture2D" uid="uid://bimhohm8h5nu0" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/Units/Blue Units/Warrior/Warrior_Guard.png" id="6_v3f8u"]
+[ext_resource type="Texture2D" uid="uid://5wixd4lp5k2b" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_03.png" id="7_y6blk"]
+[ext_resource type="Texture2D" uid="uid://ojimmtwafu7x" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/UI Elements/UI Elements/Icons/Icon_04.png" id="8_dl3lt"]
+[ext_resource type="Texture2D" uid="uid://cec12xdhudw3p" path="res://sprites/Tiny Swords (Free Pack)/Tiny Swords (Free Pack)/UI Elements/UI Elements/Human Avatars/Avatars_01.png" id="9_dl3lt"]
+[ext_resource type="Texture2D" uid="uid://07ct3upxghma" path="res://sprites/Imagem colada.png" id="11_r7yra"]
+[ext_resource type="Texture2D" uid="uid://d2ilkyt6v6ggm" path="res://sprites/Imagem colada (5).png" id="11_v3f8u"]
+[ext_resource type="Texture2D" uid="uid://cisg0dqc5qviy" path="res://sprites/Imagem colada (3).png" id="12_2lb0h"]
+[ext_resource type="Texture2D" uid="uid://dqyqd6mu8u0g1" path="res://sprites/Imagem colada (4).png" id="13_fswxi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7yra"]
 atlas = ExtResource("2_glkif")
@@ -234,6 +241,8 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_h2kcd"]
 radius = 29.832869
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v3f8u"]
+
 [node name="lenda" type="CharacterBody2D" unique_id=681354697 groups=["jogador"]]
 script = ExtResource("1_h2kcd")
 
@@ -262,5 +271,97 @@ disabled = true
 [node name="dano_baixo" type="CollisionPolygon2D" parent="Area_ataque" unique_id=1131953323]
 polygon = PackedVector2Array(8, -36, 18, -16, 28, -12, 35, -3, 38, 13, 33, 25, 17, 42, 0, 45, -21, 46, -34, 41, -40, 37, -33, 46, -12, 52, 11, 54, 31, 49, 47, 37, 58, 22, 60, 13, 60, 4, 56, -9, 47, -22, 37, -30, 26, -36, 12, -38)
 disabled = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1543090466]
+process_mode = 3
+
+[node name="barra_vida" type="ProgressBar" parent="HUD" unique_id=1887872870]
+offset_left = 103.0
+offset_top = 41.0
+offset_right = 300.0
+offset_bottom = 64.0
+theme_override_styles/background = SubResource("StyleBoxTexture_v3f8u")
+max_value = 50.0
+value = 50.0
+
+[node name="fundo_moeda" type="Panel" parent="HUD" unique_id=131538006]
+offset_left = 960.0
+offset_top = 15.0
+offset_right = 1140.0
+offset_bottom = 55.0
+
+[node name="TextureRect" type="TextureRect" parent="HUD/fundo_moeda" unique_id=1787516707]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 3.0
+offset_right = 70.0
+offset_bottom = 67.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("7_y6blk")
+
+[node name="cont_moeda" type="Label" parent="HUD/fundo_moeda" unique_id=1593050847]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 8.0
+offset_right = 162.0
+offset_bottom = 34.0
+scale = Vector2(1.1, 1.1)
+text = "Moedas: 0"
+
+[node name="fundo_comida" type="Panel" parent="HUD" unique_id=328174047]
+offset_left = 960.0
+offset_top = 70.0
+offset_right = 1140.0
+offset_bottom = 110.0
+
+[node name="cont_comida" type="Label" parent="HUD/fundo_comida" unique_id=262881681]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 7.0
+offset_right = 150.0
+offset_bottom = 30.0
+scale = Vector2(1.1, 1.1)
+text = "Alimentos: 0"
+
+[node name="TextureRect" type="TextureRect" parent="HUD/fundo_comida" unique_id=1075570322]
+layout_mode = 0
+offset_left = 7.0
+offset_right = 71.0
+offset_bottom = 64.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("8_dl3lt")
+
+[node name="TextureRect" type="TextureRect" parent="HUD" unique_id=921951631]
+offset_left = -3.0
+offset_top = -4.0
+offset_right = 253.0
+offset_bottom = 252.0
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("9_dl3lt")
+
+[node name="TextureRect2" type="TextureRect" parent="HUD" unique_id=311045521]
+offset_left = 93.0
+offset_right = 2265.0
+offset_bottom = 1069.9999
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("11_r7yra")
+
+[node name="game_over" type="Sprite2D" parent="HUD" unique_id=1952724870]
+visible = false
+position = Vector2(591, 312)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("11_v3f8u")
+
+[node name="venceu_1" type="Sprite2D" parent="HUD" unique_id=1083521411]
+visible = false
+position = Vector2(588, 300)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("12_2lb0h")
+
+[node name="venceu_2" type="Sprite2D" parent="HUD" unique_id=961073358]
+visible = false
+position = Vector2(596, 331)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("13_fswxi")
 
 [connection signal="body_entered" from="Area_ataque" to="." method="detecta_inimigo"]

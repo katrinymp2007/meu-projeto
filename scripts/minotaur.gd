@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 const VELOCIDADE = 80.0
-const ALCANCE_ATAQUE = 58.0
+const ALCANCE_ATAQUE = 70.0
 const TEMPO_ATAQUE = 0.5
 const VIDA = 12
 enum Estado { PARADO, PERSEGUINDO, ATACANDO }
@@ -44,6 +44,7 @@ func executar_estd() -> void:
 		Estado.PERSEGUINDO:
 			perseguir()
 		Estado.ATACANDO:
+			print("ENTROU NO ATAQUE")
 			if (pode_ataca):
 				atacar()
 
@@ -51,7 +52,7 @@ func perseguir() -> void:
 	var direcao = global_position.direction_to(jogador.global_position)
 	velocity = direcao * VELOCIDADE
 	move_and_slide()
-	sprite.play("correndo")
+	sprite.play("andando")
 	sprite.flip_h = velocity.x < 0
 	if (sprite.flip_h):
 		area_ataque.scale.x = -1

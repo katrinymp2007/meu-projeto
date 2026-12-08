@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d07osiutsk0li"]
+
+[ext_resource type="Texture2D" uid="uid://b5poycks11p2i" path="res://sprites/tela2.jpg" id="1_uqfas"]
+[ext_resource type="Script" uid="uid://bwx4ryisa2pt1" path="res://scripts/tela_2.gd" id="1_ybct7"]
+
+[node name="tela2" type="Node2D" unique_id=1535212376]
+script = ExtResource("1_ybct7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=411235401]
+position = Vector2(577, 323)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_uqfas")

@@ -22,7 +22,7 @@ func monta_fase() -> void:
 	indic_inimg = 0
 	match ContadorFase.f_atual:
 		1: 
-			for i in range(2):
+			for i in range(19):
 				seq_inimg.append(thief)
 		2: 
 			for i in range(3):
@@ -91,6 +91,14 @@ func surgir_inimigo() -> void:
 	
 func iniciar_surgimentos() -> void:
 	monta_fase()
+
+	print("Fase atual: ", ContadorFase.f_atual)
+	print("Inimigos na sequência: ", seq_inimg.size())
+
+	if (seq_inimg.is_empty()):
+		print("Nenhum inimigo foi adicionado!")
+		return
+
 	surgir_inimigo()
 	
 func _on_inimigo_removido() -> void:
@@ -104,5 +112,11 @@ func _on_inimigo_removido() -> void:
 			return
 		surgir_inimigo()
 	else:
-		if (is_instance_valid(portal_retrn)):
-			portal_retrn.liberar_portal()
+		if (ContadorFase.f_atual == 10):
+			await get_tree().create_timer(1.0).timeout
+			var jogador = get_tree().get_first_node_in_group("jogador")
+			if (is_instance_valid(jogador)):
+				jogador.mostra_vit()
+		else:
+			if (is_instance_valid(portal_retrn)):
+				portal_retrn.liberar_portal()

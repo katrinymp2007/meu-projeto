@@ -51,7 +51,7 @@ func perseguir() -> void:
 	var direcao = global_position.direction_to(jogador.global_position)
 	velocity = direcao * VELOCIDADE
 	move_and_slide()
-	sprite.play("correndo")
+	sprite.play("andando")
 	sprite.flip_h = velocity.x < 0
 	if (sprite.flip_h):
 		area_ataque.scale.x = -1

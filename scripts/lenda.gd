@@ -5,8 +5,15 @@ const SPEED = 200.0
 @onready var sprite = $AnimatedSprite2D
 @onready var dano_cima = $Area_ataque/dano_cima
 @onready var dano_baixo = $Area_ataque/dano_baixo
+@onready var game_over = $HUD/game_over
+@onready var venceu_1 = $HUD/venceu_1
+@onready var venceu_2 = $HUD/venceu_2
+
 var vida_max = 0
 var vida_atual = 0
+var morreu = false
+var moedas = 0
+var comida = 0
 var agua = null
 var base_tor = []
 var atacando = false
@@ -19,6 +26,8 @@ var efeito_queda = preload("res://cenas/efeito_queda.tscn")
 func _ready() -> void:
 	vida_max = ContadorFase.vida_max()
 	vida_atual = vida_max
+	$HUD/barra_vida.max_value = vida_max
+	$HUD/barra_vida.value = vida_atual
 	sprite.animation_finished.connect(_on_animation_finished)
 	ult_posicao = global_position
 	agua = get_node_or_null("../../agua")
@@ -145,7 +154,22 @@ func detecta_inimigo(body: Node2D) -> void:
 func recebe_dano(quantidade: int) -> void:
 	if (protegendo):
 		return
+	if (morreu):
+		return
 	vida_atual = vida_atual - quantidade
+	$HUD/barra_vida.value = vida_atual
 	print("quantidade de vida: ", vida_atual)
 	if (vida_atual <= 0):
-		print("lenda morreu")
+		morreu = true
+		get_tree().paused = true
+		game_over.visible = true
+		await get_tree().create_timer(3.0).timeout
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://cenas/tela_menu.tscn")
+func mostra_vit() -> void:
+	venceu_1.visible = true
+	await get_tree().create_timer(3.7).timeout
+	venceu_1.visible = false
+	venceu_2.visible = true
+	await get_tree().create_timer(4.0).timeout
+	get_tree().change_scene_to_file("res://cenas/tela_menu.tscn")
