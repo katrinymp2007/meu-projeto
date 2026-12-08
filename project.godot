@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 ContadorFase="*uid://0aq3mhfa0aht"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [global_group]
 
 jogador=""

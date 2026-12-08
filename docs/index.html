@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eu Sou a Lenda</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #47ABA9;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        header {
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        header p {
+            font-size: 20px;
+        }
+
+        /* SEÇÕES */
+        section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        section p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .area-jogo {
+            width: 100%;
+            max-width: 1152px;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            margin: 30px auto 0;
+            background-color: #263F48;
+            border: 8px solid #80552F;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .area-jogo iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .logo {
+            width: 80%;
+            max-width: 650px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            background-color: #368D8C;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 34px;
+            }
+
+            section h2 {
+                font-size: 26px;
+            }
+        }
+    
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="logo.png" alt="Eu Sou a Lenda" class="logo">
+        <p>Uma aventura medieval de sobrevivência</p>
+    </header>
+
+    <section id="sobre">
+        <h2>Sobre o jogo</h2>
+        <p>
+            Conheça um mundo medieval onde sobreviver é o seu maior desafio.
+            Prepare-se para enfrentar inimigos, coletar recursos e superar
+            diferentes fases nesta aventura.
+        </p>
+    </section>
+
+    <section id="jogar">
+        <h2>Jogue agora!</h2>
+        <p>
+            Prepare-se para a aventura e enfrente os desafios do jogo.
+        </p>
+
+        <div class="area-jogo">
+            <iframe
+                src="jogo/index.html"
+                title="Eu Sou a Lenda - Jogo"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+        ></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>Eu Sou a Lenda - Projeto acadêmico</p>
+    </footer>
+
+</body>
+</html>
